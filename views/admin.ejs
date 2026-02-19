@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bag Shop Admin - Product Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#144bb8",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "neutral-dark": "#1e293b",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "Helvetica", "Arial", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', 'Helvetica', 'Arial', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen">
+<!-- Layout Wrapper -->
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 flex flex-col bg-slate-50 dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-2 text-white flex items-center justify-center">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<h1 class="text-xl font-black tracking-tight text-slate-900 dark:text-white uppercase">Bag Admin</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-medium text-sm">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-medium text-sm">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-medium text-sm">Customers</span>
+</a>
+<div class="pt-4 pb-2 text-[10px] font-bold text-slate-400 uppercase px-3 tracking-widest">Configuration</div>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Admin user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbZhdO8DbVm_1zuP3oGWzevjslPZj_Fkg55w_amWZKGxO-Bgrvb7cADvXDotfgH4bt0tFSzdygJBP-uX1CrTBbxSfDI6AjlulKEK16WNAONN6b_I_iw8OABEF_KMBf9-OLIwHIICQt58hsQ-KhNm526n_mc3lFyvVoqFKqDVYNt3ofhA3w5tyWfxY_3kX-tNUyn8wHB-6A7530UKUzQrh6v5XIGAtsYpv0B0g-wtkuH3q6L1j8PC8bAS1odFPXx_u66rOvOhhBLoff"/>
+</div>
+<div>
+<p class="text-xs font-bold dark:text-white">Alex Morgan</p>
+<p class="text-[10px] text-slate-500 uppercase">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-8 bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-500 uppercase tracking-wider">
+<span>Management</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-300">Product List</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full ring-2 ring-white dark:ring-[#0f172a]"></span>
+</button>
+<button class="bg-primary text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded transition-all hover:bg-primary/90 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Product
+                    </button>
+</div>
+</header>
+<!-- Content -->
+<div class="flex-1 overflow-y-auto p-8 space-y-6">
+<!-- Page Title & Bulk Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Product Inventory</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Total 128 products in stock across 4 categories.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-danger/10 hover:bg-danger/20 text-danger border border-danger/30 text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded transition-all flex items-center gap-2" onclick="document.getElementById('delete-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-lg">delete_sweep</span>
+                            Delete All
+                        </button>
+</div>
+</div>
+<!-- Product Table -->
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Image</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Product Details</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Category</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Price</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Stock</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<!-- Product Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="w-12 h-12 rounded bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Classic leather messenger bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUFg1uqNlz_GwklbTVLiEZNd2OzfnNKCbLZQ3hfdZZcNsDo60RXc4VaRebVQ9MAo8STX8xpc9JxBxS9_d0zh-eK2WTy8hI-m2Yy5kdR-_UVLvWgK6vGsaYZm5w6uf0dtrARdCnGn7H-QcAYZQRioGWH0nXjbcBK1--K5P0QhwCIzWpgwGeqAjs9vUyrmvYP7vpEV7wxGZFAgQiQet00WY7e3KfnjydjyMARwrNIigWg3ewNtIyJqi-NT9p-FeWR7IzHqdMRoRxVq3p"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900 dark:text-white">Leather Messenger Bag</p>
+<p class="text-xs text-slate-500 font-mono">SKU: LTHR-MSGR-BLK-01</p>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Casual / Travel</td>
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-primary">$189.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                                        42 In Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-danger transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Product Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="w-12 h-12 rounded bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist commuter backpack" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_-0bvhfyKs4SC2os3uNM32jPSlxGfbDajTuv75mXpIg8tem8mm1OFBPm4C4NFOCAT4wgXLpD63Pq_eMMaZ8HZmoqQiYYEFxYEcDE-TdwWjVtSL65H1kzGbPsI0_V13ZqH9gwJpmhCI5eihZJFAveFcoV5_6PLd_ESZUxj9LnIPW_u1UB1fdRy3odtX65RDzmsM3SCAb3kOINeJCelSCxLJLbbMjqMTGJZrSHkIdFE27--qlmQ0g-QwB0jOj614NqKazx1gLiOCbQ8"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900 dark:text-white">Commuter Backpack</p>
+<p class="text-xs text-slate-500 font-mono">SKU: CMT-BP-GRY-02</p>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Backpacks</td>
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-primary">$120.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+                                        8 Low Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-danger transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Product Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="w-12 h-12 rounded bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Vintage canvas duffel bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjPJVh41149e7P_6Kb3UMfyjKMDS72DXcZDMYk8RB8Tp4fPa14pMSHrkFns7IivQiJTAHb6dkdvqeCSv0UNHsBQYRfbqqKR2awvRBpT-Kq0YnEVMqFRxVnruNdx1Xp5nE8wSY7ANsCJ2tp_DdwG7PJVQv8RNVuSwrWLO1fkp5mmNE4_B44NG7PVSFfq2PJ5xCPbb-9WT2Op8RWiE1An8k8vw8NOz6OeJQyqgMrwTrX5q6hTKR47B2xzk-MZcLX38ggw6T4_b9Ob7Kn"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900 dark:text-white">Vintage Duffel Bag</p>
+<p class="text-xs text-slate-500 font-mono">SKU: VNT-DF-BRN-05</p>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Travel</td>
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-primary">$245.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                                        15 In Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-danger transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Product Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="w-12 h-12 rounded bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional designer tote bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeGHbQPjBNWguQgCsFQHo0tm1ttEJ5cPLhnwfcR_M8UOZ1tjMGaUci8ziyvrY08qJhzFhqbOQaYnzw4C8BB6tI9S1Ew4KDg0jlq_nodEDVR7mvqwQrD4TMX7abCTkhjaQTOl4Q-ud9Tgsf-ysF9xPq0OAB6Oe5v8aICfGdAso1rYShLY3m12BtPCS9hrSah8lt_aZMbmZ0rZsFQp_GVXz-0wFjZ-vXxHtU1NgRdbw8xHEZpcUqgaAHYRrOTGwe_vReneVtzLCotd6t"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900 dark:text-white">Designer Tote</p>
+<p class="text-xs text-slate-500 font-mono">SKU: DSGN-TT-TAN-11</p>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Luxury</td>
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-primary">$350.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-500">
+                                        0 Sold Out
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-danger transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between pt-4">
+<p class="text-xs text-slate-500">Showing 1 to 4 of 128 results</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-bold">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-bold">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Confirmation Modal (Delete All) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" id="delete-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm"></div>
+<!-- Modal Content -->
+<div class="relative bg-white dark:bg-[#0f172a] w-full max-w-md rounded-xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<div class="p-8 flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-danger/10 text-danger flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-4xl">warning</span>
+</div>
+<h3 class="text-2xl font-black text-slate-900 dark:text-white mb-2 tracking-tight uppercase">Dangerous Action</h3>
+<p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                    This will permanently remove all 128 products from your database. This action cannot be undone. <br/><br/>
+<span class="font-black text-danger text-lg uppercase">Do you seriously want to delete it?</span>
+</p>
+<div class="flex flex-col w-full gap-3">
+<button class="w-full bg-danger text-white font-black py-4 rounded-lg uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-danger/20" onclick="document.getElementById('delete-modal').classList.add('hidden')">
+                        Yes, Delete Everything
+                    </button>
+<button class="w-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold py-4 rounded-lg uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-700 transition-all" onclick="document.getElementById('delete-modal').classList.add('hidden')">
+                        No, Keep Them
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>
